@@ -1,11 +1,13 @@
 <?php
 $statusClass = $u['status_unit']==='Tersedia'?'ready':($u['status_unit']==='Booking'?'booking':'sold');
 $statusLabel = $u['status_unit']==='Tersedia'?'READY STOCK':($u['status_unit']==='Booking'?'BOOKED':'SOLD OUT');
+$fallback = stripos((string)$u['merk'], 'Honda') !== false
+    ? base_url('assets/img/unit-crf.svg')
+    : (stripos((string)$u['merk'], 'Kawasaki') !== false ? base_url('assets/img/unit-klx.svg') : base_url('assets/img/unit-crf.svg'));
 ?>
 <article class="unit-card glass h-100">
   <div class="unit-image">
-    <?php if (!empty($u['file_foto'])): ?><img src="<?= e(base_url('assets/uploads/unit/' . $u['file_foto'])) ?>" alt="<?= e($u['model']) ?>">
-    <?php else: ?><div class="image-placeholder"><i class="bi bi-bicycle"></i></div><?php endif; ?>
+    <img src="<?= e(!empty($u['file_foto']) ? base_url('assets/uploads/unit/' . $u['file_foto']) : $fallback) ?>" alt="<?= e($u['model']) ?>">
     <span class="status-badge <?= $statusClass ?>"><?= $statusLabel ?></span>
   </div>
   <div class="p-3">

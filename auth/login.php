@@ -4,6 +4,7 @@ require_once __DIR__ . '/../config/helpers.php';
 
 $error = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    require_csrf();
     $stmt = db()->prepare('SELECT * FROM users WHERE username = :username');
     $stmt->execute(['username' => trim($_POST['username'] ?? '')]);
     $user = $stmt->fetch();
@@ -31,6 +32,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <div class="text-center mb-4"><i class="bi bi-lightning-charge-fill text-danger fs-1"></i><h1 class="h3 mt-2">GARAGE MOTOR</h1><p class="text-secondary">Panel Operasional Showroom</p></div>
     <?php if ($error): ?><div class="alert alert-danger"><?= e($error) ?></div><?php endif; ?>
     <form method="post">
+      <input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>">
       <label class="form-label">Username</label><input class="form-control mb-3" name="username" required autofocus>
       <label class="form-label">Password</label><input class="form-control mb-4" type="password" name="password" required>
       <button class="btn btn-crf w-100">MASUK <i class="bi bi-arrow-right"></i></button>

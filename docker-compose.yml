@@ -1,0 +1,34 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8080:80"
+    environment:
+      DB_HOST: db
+      DB_NAME: garage_motor
+      DB_USER: garage
+      DB_PASS: garage_motor_2026
+    volumes:
+      - ./assets/uploads/unit:/var/www/html/assets/uploads/unit
+    depends_on:
+      db:
+        condition: service_healthy
+  db:
+    image: mariadb:11
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: garage_motor
+      MARIADB_USER: garage
+      MARIADB_PASSWORD: garage_motor_2026
+      MARIADB_ROOT_PASSWORD: root_2026
+    volumes:
+      - garage_db:/var/lib/mysql
+      - ./database_garage_motor.sql:/docker-entrypoint-initdb.d/01-garage.sql:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  garage_db:

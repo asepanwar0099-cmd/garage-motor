@@ -2,6 +2,7 @@
 require_once __DIR__.'/../../config/database.php';require_once __DIR__.'/../../config/helpers.php';require_once __DIR__.'/../../auth/protect.php';require_role(['owner','admin_penjualan']);
 $pdo=db();$prefill=$_SESSION['booking_prefill']??null;unset($_SESSION['booking_prefill']);
 if($_SERVER['REQUEST_METHOD']==='POST'){
+ require_csrf();
  try{$pdo->beginTransaction();
   $idUnit=(int)$_POST['id_unit'];$lock=$pdo->prepare("SELECT * FROM unit_motor WHERE id_unit=? FOR UPDATE");$lock->execute([$idUnit]);$unit=$lock->fetch();if(!$unit||!in_array($unit['status_unit'],['Tersedia','Booking'],true))throw new Exception('Unit sudah tidak tersedia');
   $total=(float)$_POST['total_harga_jual'];$trade=(isset($_POST['is_tukar_tambah'])?1:0);$pot=$trade?(float)$_POST['potongan_tukar_tambah']:0;$akhir=(float)$_POST['total_bayar_akhir'];  $hpp=(float)$unit['harga_beli']+(float)$unit['biaya_rekondisi'];$laba=$total-$hpp;
@@ -12,8 +13,12 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
   if($trade){
    $cat=$pdo->query("SELECT id_kategori FROM kategori ORDER BY id_kategori LIMIT 1")->fetchColumn();
    $kode='GM-TRADE-'.$pdo->query('SELECT COUNT(*)+1 FROM unit_motor')->fetchColumn();
-   $old=$pdo->prepare("INSERT INTO unit_motor (kode_unit,id_kategori,merk,model,tahun_rakit,warna,kondisi,tipe_velg,odometer_km,no_rangka,no_mesin,no_polisi,kelengkapan_surat,status_pajak,harga_beli,biaya_rekondisi,harga_jual,status_unit,deskripsi) VALUES (?,?,?,?,?,?,'Bekas Mulus','Trail Ori 21-18',0,?,?,?,?,?,?,?,?,?,?)");
-   $old->execute([$kode,$cat,$_POST['merk_motor_lama'],$_POST['model_motor_lama'],(int)$_POST['tahun_motor_lama'],'',$_POST['no_rangka_lama'],$_POST['no_mesin_lama'],$_POST['no_polisi_lama'],'STNK & BPKB Lengkap','Pajak Hidup',$pot,0,$pot,'Rekondisi','Unit tukar tambah']);
+   $old=$pdo->prepare("INSERT INTO unit_motor (kode_unit,id_kategori,merk,model,tahun_rakit,warna,kondisi,tipe_velg,odometer_km,no_rangka,no_mesin,no_polisi,kelengkapan_surat,status_pajak,harga_beli,biaya_rekondisi,harga_jual,status_unit,deskripsi) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)");
+   $old->execute([
+    $kode,$cat,$_POST['merk_motor_lama'],$_POST['model_motor_lama'],(int)$_POST['tahun_motor_lama'],'',
+    'Bekas Mulus','Trail Ori 21-18',0,$_POST['no_rangka_lama'],$_POST['no_mesin_lama'],$_POST['no_polisi_lama'],
+    'STNK & BPKB Lengkap','Pajak Hidup',$pot,0,$pot,'Rekondisi','Unit tukar tambah'
+   ]);
    $idOld=(int)$pdo->lastInsertId();$pdo->prepare('INSERT INTO tukar_tambah (id_penjualan,id_unit_masuk_baru,merk_motor_lama,model_motor_lama,tahun_motor_lama,no_polisi_lama,no_rangka_lama,no_mesin_lama,harga_taksiran) VALUES (?,?,?,?,?,?,?,?,?)')->execute([$idSale,$idOld,$_POST['merk_motor_lama'],$_POST['model_motor_lama'],(int)$_POST['tahun_motor_lama'],$_POST['no_polisi_lama'],$_POST['no_rangka_lama'],$_POST['no_mesin_lama'],$pot]);
   }
   $pdo->prepare("UPDATE unit_motor SET status_unit='Terjual' WHERE id_unit=?")->execute([$idUnit]);
@@ -28,6 +33,7 @@ $available=$pdo->query("SELECT * FROM unit_motor WHERE status_unit IN ('Tersedia
 <div class="admin-header"><div><span class="eyebrow">SALES</span><h1>KASIR PENJUALAN</h1></div></div>
 <?php if($m=flash('err')):?><div class="alert alert-danger"><?=e($m)?></div><?php endif;?>
 <form class="glass admin-card row g-3" method="post">
+<input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>">
 <?php if($prefill):?><input type="hidden" name="id_booking" value="<?=$prefill['id_booking']?>"><div class="col-12 alert alert-warning">Pelunasan booking <?=e($prefill['kode_booking'])?></div><?php endif;?>
 <div class="col-md-6"><label class="form-label">Unit Dijual</label><select class="form-select" name="id_unit" id="saleUnit" required><?php foreach($available as$u):?><option value="<?=$u['id_unit']?>" data-price="<?=$u['harga_jual']?>"><?=e($u['kode_unit'].' - '.$u['merk'].' '.$u['model'].' ['.$u['status_unit'].']')?></option><?php endforeach;?></select></div><div class="col-md-6"><label class="form-label">Nama Pembeli</label><input class="form-control" name="nama_pembeli" value="<?=e($prefill['nama_pemesan']??'')?>" required></div>
 <div class="col-md-4"><label class="form-label">NIK KTP</label><input class="form-control" name="nik_ktp"></div><div class="col-md-4"><label class="form-label">No. WhatsApp</label><input class="form-control" name="no_wa_pembeli" value="<?=e($prefill['no_wa']??'')?>"></div><div class="col-md-4"><label class="form-label">Metode Pembayaran</label><select class="form-select" name="metode_pembayaran"><option>Cash Tunai</option><option>Transfer Bank</option><option>Kredit Leasing</option></select></div>

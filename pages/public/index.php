@@ -16,6 +16,11 @@ include __DIR__ . '/navbar.php';
   </div>
 </header>
 <main class="container py-5">
+  <section class="feature-strip glass mb-5">
+    <div><i class="bi bi-shield-check"></i><span><strong>UNIT TERPERCAYA</strong><small>Sudah dicek & siap jalan</small></span></div>
+    <div><i class="bi bi-arrow-left-right"></i><span><strong>TUKAR TAMBAH</strong><small>Taksiran transparan</small></span></div>
+    <div><i class="bi bi-cash-stack"></i><span><strong>CASH & KREDIT</strong><small>Proses cepat & mudah</small></span></div>
+  </section>
   <div class="section-heading"><span>TERBARU</span><h2>UNIT PILIHAN</h2></div>
   <div class="row g-4"><?php foreach ($units as $u): ?>
     <div class="col-md-6 col-lg-4"><?php include __DIR__ . '/unit_card.php'; ?></div>

@@ -2,7 +2,7 @@ CREATE DATABASE IF NOT EXISTS garage_motor CHARACTER SET utf8mb4 COLLATE utf8mb4
 USE garage_motor;
 
 SET FOREIGN_KEY_CHECKS=0;
-DROP TABLE IF EXISTS tradein, detail_penjualan, penjualan, detail_barang_masuk, barang_masuk, booking_unit, foto_unit_motor, unit_motor, supplier, kategori, pengaturan_showroom, users;
+DROP TABLE IF EXISTS tukar_tambah, detail_penjualan, penjualan, detail_barang_masuk, barang_masuk, booking_unit, foto_unit_motor, unit_motor, supplier, kategori, pengaturan_showroom, users;
 SET FOREIGN_KEY_CHECKS=1;
 
 CREATE TABLE users (
@@ -169,9 +169,10 @@ INSERT INTO supplier (nama_supplier,jenis_supplier,no_hp,alamat) VALUES
 ('Aksesoris Trail Lampung','Vendor Part','081100000003','Pringsewu');
 
 INSERT INTO pengaturan_showroom (nama_showroom,alamat_lengkap,no_wa_admin,nama_bank,no_rekening,atas_nama_rekening,jam_operasional,embed_google_maps) VALUES
-('Garage Motor','Kalirejo, Pringsewu, Lampung','6281234567890','BCA','1234567890','GARAGE MOTOR','Senin-Sabtu 08.00-17.00','');
+('Garage Motor','Kalirejo, Pringsewu, Lampung','6281234567890','BCA','1234567890','GARAGE MOTOR','Senin-Sabtu 08.00-17.00','<iframe src="https://www.google.com/maps?q=Kalirejo%2C%20Pringsewu%2C%20Lampung&amp;output=embed" width="100%" height="220" style="border:0" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>');
 
 INSERT INTO unit_motor (kode_unit,id_kategori,merk,model,tahun_rakit,warna,kondisi,tipe_velg,odometer_km,no_rangka,no_mesin,no_polisi,kelengkapan_surat,status_pajak,masa_berlaku_stnk,harga_beli,biaya_rekondisi,harga_jual,status_unit,deskripsi) VALUES
 ('GM-CRF-001',1,'Honda','CRF150L',2024,'Extreme Red','Baru','Trail Ori 21-18',12,'MH1KCA11124CRF001','KCA10E1124CRF001','BE 4521 UK','STNK & BPKB Lengkap','Pajak Hidup','2026-12-31',32500000,750000,34500000,'Tersedia','Siap pakai untuk trail dan harian.'),
 ('GM-KLX-001',1,'Kawasaki','KLX 150 BF SE',2023,'Lime Green','Bekas Mulus','Trail Ori 21-18',4200,'MH4LX150B23KLX001','LX150E23KLX001','BE 7712 KL','STNK & BPKB Lengkap','Pajak Hidup','2026-10-31',27000000,1250000,29500000,'Tersedia','Perawatan terawat, mesin halus.'),
 ('GM-WR-001',1,'Yamaha','WR155R',2024,'Blue Navy','Baru','Trail Ori 21-18',8,'MH3RG46124WR001','RG46E124WR001','BE 8899 WR','Faktur Baru','Pajak Hidup','2027-01-31',34000000,500000,37000000,'Rekondisi','Unit baru dengan prep service showroom.');
+
