@@ -2,8 +2,8 @@
 $statusClass = $u['status_unit']==='Tersedia'?'ready':($u['status_unit']==='Booking'?'booking':'sold');
 $statusLabel = $u['status_unit']==='Tersedia'?'READY STOCK':($u['status_unit']==='Booking'?'BOOKED':'SOLD OUT');
 $fallback = stripos((string)$u['merk'], 'Honda') !== false
-    ? base_url('assets/img/unit-crf.svg')
-    : (stripos((string)$u['merk'], 'Kawasaki') !== false ? base_url('assets/img/unit-klx.svg') : base_url('assets/img/unit-crf.svg'));
+    ? base_url('assets/img/crf150l-real.jpg')
+    : (stripos((string)$u['merk'], 'Kawasaki') !== false ? base_url('assets/img/klx-real.jpg') : base_url('assets/img/wr155r-real.png'));
 ?>
 <article class="unit-card glass h-100">
   <div class="unit-image">

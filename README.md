@@ -29,6 +29,12 @@ File [index.html](index.html) adalah situs statis yang siap dipublikasikan melal
 
 Gunakan halaman PHP pada hosting terpisah untuk login, database, transaksi, upload unit, dan cetak dokumen.
 
+## Sumber gambar produk
+
+- Foto CRF150L: Wikimedia Commons — [Honda CRF150L left side at Krafton booth](https://commons.wikimedia.org/wiki/File:Honda_CRF150L_left_side_at_Krafton_booth_20230716.jpg)
+- Foto KLX: Wikimedia Commons — [Kawasaki KLX 125](https://commons.wikimedia.org/wiki/File:Kawasaki_KLX_125.jpg)
+- Foto WR155R: aset publik resmi Yamaha Motor Indonesia
+
 ## Jalankan lengkap dengan Docker
 
 Docker menyediakan PHP/Apache dan MariaDB beserta import database otomatis:

@@ -1,7 +1,7 @@
 const units = [
-  {merk:'Honda',model:'CRF150L',tahun:2024,velg:'Trail Ori 21-18',kondisi:'Baru',harga:34500000,status:'READY STOCK',image:'assets/img/unit-crf.svg',wa:'Halo Garage Motor, saya tertarik Honda CRF150L tahun 2024 dengan harga Rp34.500.000'},
-  {merk:'Kawasaki',model:'KLX 150 BF SE',tahun:2023,velg:'Trail Ori 21-18',kondisi:'Bekas Mulus',harga:29500000,status:'READY STOCK',image:'assets/img/unit-klx.svg',wa:'Halo Garage Motor, saya tertarik Kawasaki KLX 150 BF SE tahun 2023 dengan harga Rp29.500.000'},
-  {merk:'Yamaha',model:'WR155R',tahun:2024,velg:'Trail Ori 21-18',kondisi:'Baru',harga:37000000,status:'REKONDISI',image:'assets/img/unit-crf.svg',wa:'Halo Garage Motor, saya tertarik Yamaha WR155R tahun 2024 dengan harga Rp37.000.000'}
+  {merk:'Honda',model:'CRF150L',tahun:2024,velg:'Trail Ori 21-18',kondisi:'Baru',harga:34500000,status:'READY STOCK',image:'assets/img/crf150l-real.jpg',wa:'Halo Garage Motor, saya tertarik Honda CRF150L tahun 2024 dengan harga Rp34.500.000'},
+  {merk:'Kawasaki',model:'KLX 150 BF SE',tahun:2023,velg:'Trail Ori 21-18',kondisi:'Bekas Mulus',harga:29500000,status:'READY STOCK',image:'assets/img/klx-real.jpg',wa:'Halo Garage Motor, saya tertarik Kawasaki KLX 150 BF SE tahun 2023 dengan harga Rp29.500.000'},
+  {merk:'Yamaha',model:'WR155R',tahun:2024,velg:'Trail Ori 21-18',kondisi:'Baru',harga:37000000,status:'REKONDISI',image:'assets/img/wr155r-real.png',wa:'Halo Garage Motor, saya tertarik Yamaha WR155R tahun 2024 dengan harga Rp37.000.000'}
 ];
 
 function rupiah(value) {

@@ -14,7 +14,9 @@ $waText='Halo Garage Motor, saya tertarik '.$u['merk'].' '.$u['model'].' tahun '
   <div class="row g-4 mt-2">
     <div class="col-lg-7"><div class="glass detail-gallery">
       <?php if($photos):?><div id="gallery" class="carousel slide" data-bs-ride="carousel"><div class="carousel-inner"><?php foreach($photos as$i=>$p):?><div class="carousel-item <?=$i===0?'active':''?>"><img src="<?=e(base_url('assets/uploads/unit/'.$p['file_foto']))?>" class="d-block w-100" alt=""></div><?php endforeach;?></div><button class="carousel-control-prev" data-bs-target="#gallery" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span></button><button class="carousel-control-next" data-bs-target="#gallery" data-bs-slide="next"><span class="carousel-control-next-icon"></span></button></div>
-      <?php else:?><div class="image-placeholder tall"><i class="bi bi-bicycle"></i></div><?php endif;?>
+      <?php else:
+        $fallback = stripos((string)$u['merk'],'Honda')!==false?'../../assets/img/crf150l-real.jpg':(stripos((string)$u['merk'],'Kawasaki')!==false?'../../assets/img/klx-real.jpg':'../../assets/img/wr155r-real.png');
+      ?><div class="detail-real-photo"><img src="<?=e($fallback)?>" alt="<?=e($u['merk'].' '.$u['model'])?>"></div><?php endif;?>
     </div></div>
     <div class="col-lg-5"><div class="glass p-4 detail-info">
       <span class="status-badge <?=$u['status_unit']=='Tersedia'?'ready':($u['status_unit']=='Booking'?'booking':'sold')?>"><?=$u['status_unit']=='Tersedia'?'READY STOCK':e($u['status_unit'])?></span>
