@@ -1,0 +1,16 @@
+<?php
+if (!isset($title)) $title = 'Garage Motor';
+$settings = $settings ?? db()->query('SELECT * FROM pengaturan_showroom LIMIT 1')->fetch();
+?>
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title><?= e($title) ?> | Garage Motor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="<?= base_url('assets/css/app.css') ?>" rel="stylesheet">
+</head>
+<body>
